@@ -379,9 +379,9 @@ export function createRenderer(canvas) {
       ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
     }
-    // Countdown lights.
+    // Countdown lights (3, 2, 1 — the 3.6 s countdown shows 3, never 4).
     if (state.phase === 'countdown') {
-      const n = Math.ceil(state.countdown);
+      const n = Math.min(3, Math.ceil(state.countdown));
       ctx.textAlign = 'center';
       for (let i = 0; i < 3; i += 1) {
         const lit = n <= 3 - i;

@@ -75,7 +75,10 @@ function runGame() {
   function frame(now) {
     const elapsed = Math.min(MAX_FRAME, (now - last) / 1000);
     last = now;
-    accumulator += elapsed;
+    // Only the race consumes time: time spent on the title screen, paused or on the
+    // results must not pile up in the accumulator and fast-forward the race.
+    if (screen === SCREEN_PLAY) accumulator += elapsed;
+    else accumulator = 0;
 
     // Menu keys on the title screen.
     if (screen === SCREEN_TITLE) {
@@ -91,7 +94,7 @@ function runGame() {
           const x = 330 + i * 220;
           if (click.x >= x && click.x <= x + 190 && click.y >= 470 && click.y <= 580) selection.car = i;
         }
-        if (click.y >= 640 && click.y <= 710) newRace();
+        if (click.y >= 665 && click.y <= 710) newRace();
       }
       if (input.take(ACTION_CONFIRM)) newRace();
       if (input.take('diff-rookie')) selection.difficulty = 'rookie';
